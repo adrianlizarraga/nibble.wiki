@@ -105,20 +105,113 @@ TODO
 
 # Statements
 ## if
+Nibble `if` statements are currently identical to C if-statements.
+```c
+// If without an else
+if (val > 0) {
+    // Do something
+}
+
+// If-else
+if (foo == 1) {
+    // Hmmm
+}
+else {
+    // Huh
+}
+
+// If-else if-else chain
+if (bar == 2) {
+    // Do stuff
+}
+else if (bar == 42) {
+    // Other stuff
+}
+else {
+    // Last resort
+}
+```
 ## switch
+_TODO_
+
 ## while
+Nibble `while` statements are currently identical to those in C.
+
+```c
+while (keep_going) {
+    var a: int = 10;
+    // Do stuff
+}
+```
 ## do-while
+Nibble `do-while` statements are currently identical to those in C.
+
+```c
+do {
+    var a: int = 10;
+    // Do stuff
+} while (keep_going);
+```
 ## for
+_TODO_
+
 ## continue
+_TODO_
+
 ## break
+_TODO_
+
 ## goto
+_TODO_
+
 ## return
+Return statements are currently identical to C return statements. In the future, return statements will be able to return multiple values.
+
+```c
+proc foo(var a: int) => int {
+    return a + 0xbeef;
+}
+```
 
 # Declarations
 ## variables
-## constants
-## procedures
+A variable represents a memory location (volatile by default).
+```c
+// Uninitialized variable declaration (initialized to 0 if global)
+var count0 : s32;
 
+// Initialized variable with an explicit type
+var count1 : s32 = 100;
+
+// Initialized variable with inferred type.
+var count2 := 100;
+```
+## constants
+Constants are compile-time constant values that are not stored in memory. Constants are essentially typed `#define`s.
+
+```c
+// Constant with an explicit type
+const MAX_LEN : s32 = 100;
+
+// Constant with inferred type.
+const MAX_LEN2 := 100;
+```
+## procedures
+Procedures are currently very similar to C functions, but will change drastically as features (generics, default args, etc.) are introduced. Variadic procedures have not yet been added to Nibble.
+
+```c
+proc foo() {
+    // Does not return a value
+}
+
+proc foo2() => void {
+    // Does not return a value
+}
+
+proc bar(a: u8, b: usize) => usize {
+    // Must return a usize
+}
+```
 # Module import/export system
 A module is a unit of code that can export symbols and import symbols from other modules.
 

@@ -16,6 +16,20 @@ Additionally, the import/export system allows programmers to introduce namespace
 
 Other features include type-inference, default procedure arguments (_TODO_), generics (_TODO_), etc.
 
+# Standard library
+Nibble does not yet have a standard library. The compiler-generated executable doesn't link with the C library, so even the standard libc is not yet available. In the future, Nibble will provide its own standard library, and probably also provide bindings for the (statically-linked) [musl libc](https://www.musl-libc.org/).
+
+In the meantime, Nibble provides two builtin procedures that enable reading/writing from/to the standard output. These procedures do not require any explicit imports and are simple wrappers around OS-specific system calls.
+
+The `#writeout` procedure writes a buffer of bytes to the standard output:
+```c
+proc #writeout(buf: ^char, size: usize) => ssize;
+```
+The `#readin` procedure reads a buffer's worth of bytes from the standard input:
+```c
+proc #readin(buf: ^char, size: usize) => ssize;
+```
+
 # Comments
 Nibble supports line comments:
 ```c

@@ -14,7 +14,7 @@ Nibble allows global declarations (variables, procedures, types, etc.) to be app
 
 Additionally, the import/export system allows programmers to introduce namespaces and rename imported symbols, which just feels necessary.
 
-Other features include type-inference, default procedure arguments, generics, etc.
+Other features include type-inference, default procedure arguments (_TODO_), generics (_TODO_), etc.
 
 # Comments
 Nibble supports line comments:
@@ -22,15 +22,40 @@ Nibble supports line comments:
 var a: int = 0; // This is a line comment
 ```
 
-Nibble properly supports nested multi line comments (unlike C or markdown):
+Nibble properly supports nested multi line comments (unlike C or this markdown page):
 ```java
-/* Hmmmmmm /* Nested */
+/* 
+   Hmmmmmm
+   /* Nested */
    Ohhhhhh
+   var a := 0; /* type inference! */
 */
 ```
 
-# Arithmetic types
-TODO
+# Primitive types
+| Type  |     C equivalent    |           Notes          |
+| ----- | ------------------- | ------------------------ |
+| void  | void                |   |
+| u8    | uint8_t             |   |
+| s8    | int8_t              |    |
+| u16   | uint16_t            | |
+| s16   | int16_t             |    |
+| u32   | uint32_t            |   |
+| s32   | int32_t             |   |
+| u64   | uint64_t            |  |
+| s64   | int64_t             |  |
+| uchar | unsigned char       |  |
+| schar | signed char         |  |
+| char  | char                |  |
+| int   | int                 |  |
+| uint  | unsigned int        |  |
+| long  | long                |  |
+| ulong | unsigned long       |  |
+| llong | long long           |  |
+| ullong | unsigned long long |  |
+| f32   | float               | _TODO_ |
+| f64   | double              | _TODO_ |
+
 
 # Arrays/pointers
 TODO

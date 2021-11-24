@@ -168,6 +168,45 @@ proc main(argc : int) => int {
 
 }
 ```
+# Declarations
+## variables
+A variable represents a memory location (volatile by default).
+```c
+// Uninitialized variable declaration (initialized to 0 if global)
+var count0 : s32;
+
+// Initialized variable with an explicit type
+var count1 : s32 = 100;
+
+// Initialized variable with inferred type.
+var count2 := 100;
+```
+## constants
+Constants are compile-time constant values that are not stored in memory. Constants are essentially typed `#define`s.
+
+```c
+// Constant with an explicit type
+const MAX_LEN : s32 = 100;
+
+// Constant with inferred type.
+const MAX_LEN2 := 100;
+```
+## procedures
+Procedures are currently very similar to C functions, but will change drastically as features (generics, default args, etc.) are introduced. Variadic procedures have not yet been added to Nibble.
+
+```c
+proc foo() {
+    // Does not return a value
+}
+
+proc foo2() => void {
+    // Does not return a value
+}
+
+proc bar(a: u8, b: usize) => usize {
+    // Must return a usize
+}
+```
 
 # Statements
 ## if
@@ -241,45 +280,6 @@ proc foo(var a: int) => int {
 # Expressions
 _TODO_
 
-# Declarations
-## variables
-A variable represents a memory location (volatile by default).
-```c
-// Uninitialized variable declaration (initialized to 0 if global)
-var count0 : s32;
-
-// Initialized variable with an explicit type
-var count1 : s32 = 100;
-
-// Initialized variable with inferred type.
-var count2 := 100;
-```
-## constants
-Constants are compile-time constant values that are not stored in memory. Constants are essentially typed `#define`s.
-
-```c
-// Constant with an explicit type
-const MAX_LEN : s32 = 100;
-
-// Constant with inferred type.
-const MAX_LEN2 := 100;
-```
-## procedures
-Procedures are currently very similar to C functions, but will change drastically as features (generics, default args, etc.) are introduced. Variadic procedures have not yet been added to Nibble.
-
-```c
-proc foo() {
-    // Does not return a value
-}
-
-proc foo2() => void {
-    // Does not return a value
-}
-
-proc bar(a: u8, b: usize) => usize {
-    // Must return a usize
-}
-```
 # Module import/export system
 A module is a unit of code that can export symbols and import symbols from other modules.
 

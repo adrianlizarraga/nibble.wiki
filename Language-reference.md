@@ -113,11 +113,92 @@ TODO
 ## break
 ## goto
 ## return
-## import
-## include
 
 # Declarations
 ## variables
 ## constants
 ## procedures
 
+# Module import/export system
+A module is a unit of code that can export symbols and import symbols from other modules.
+
+### Syntax
+The syntax is similar to the javascript ES6 import/export syntax: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules
+
+```js
+// Imports all exported symbols from strings.nib in a local namespace called Strings.
+import "./strings.nib" as Strings;
+
+var num_chars : usize = Strings::len("Hello");
+```
+
+```js
+// Imports all exported symbols from strings.nib directly into this module's global namespace.
+import "./strings.nib"; 
+
+var num_chars : usize = len("Hello");
+```
+
+```js
+// Imports the len and cpy procedures directly into this module's global namespace.
+import {len, cpy} from "./strings.nib"; 
+
+var num_chars : usize = len("Hello");
+```
+
+```js
+// Imports the len and cpy procedures into a local namespace call Strings.
+import {len, cpy} from "./strings.nib" as Strings; 
+
+var num_chars : usize = Strings::len("Hello");
+```
+
+```js
+// Imports and renames the len and cpy procedures directly into this module's global namespace.
+import {len as my_len, cpy as my_cpy} from "./strings.nib"; 
+
+var num_chars : usize = my_len("Hello");
+```
+
+```js
+// Imports and renames the len and cpy procedures directly into a local namespace called Strings.
+import {len as my_len, cpy as my_cpy} from "./strings.nib" as Strings; 
+
+var num_chars : usize = Strings::my_len("Hello");
+```
+
+The `@exported` declaration decorator marks individual symbols as exported.
+
+```js
+@exported
+var global_id: u64 = 0xdeadbeef;
+
+@exported
+proc do_thing(a : int) => int {
+    // ...
+}
+
+// Not exported
+proc internal_computation() {
+   // ...
+}
+```
+
+Nibble also supports an explicit export statement with optional renaming:
+```js
+export { do_other_thing, global_id as ID };
+```
+
+A later PR will probably add aggregating exports (export directly from an import):
+```js
+export "./submodule.ni";
+export { update_world } from "./renderer.nib";
+```
+### Module paths
+The path strings used to locate modules in import/export statements fall into two general categories.
+- **Relative paths** begin with either `./`, `../`, or `/`.
+  - `./<module>`: The module is located in the same directory as the importing file
+  - `../<module>`: The module is located in the importing file's parent directory (one level up).
+  - `/<module>`: The module is located in the root of the module path tree (i.e., in the same directory as main.nib)
+- **Absolute paths** consist solely of the module name. The intention is to import modules in a separate `nibble_modules` directory. These are not yet supported.
+  - Ex: `import "std";`

@@ -58,6 +58,8 @@ Nibble properly supports nested multi line comments (unlike C or this markdown p
 | s32   | int32_t             |   |
 | u64   | uint64_t            |  |
 | s64   | int64_t             |  |
+| usize | size_t              |  |
+| ssize | ssize_t             |  |
 | uchar | unsigned char       |  |
 | schar | signed char         |  |
 | char  | char                |  |

@@ -146,7 +146,28 @@ var bar : []char = "World";
 ```
 
 # The main procedure
-TODO
+Every Nibble program must define a `main` procedure that serves as the designated entry point of the program. The `main` procedure can be declared using two different type signatures:
+
+### No arguments; returns an `int`
+```c
+proc main() => int {
+    return 0;
+}
+```
+
+### Accepts command-line arguments; returns an `int`
+```c
+proc main(argc : int, argv: ^^char) => int {
+
+}
+```
+_or_
+
+```c
+proc main(argc : int) => int {
+
+}
+```
 
 # Statements
 ## if
@@ -217,6 +238,8 @@ proc foo(var a: int) => int {
     return a + 0xbeef;
 }
 ```
+# Expressions
+_TODO_
 
 # Declarations
 ## variables

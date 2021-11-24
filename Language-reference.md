@@ -90,17 +90,33 @@ Nibble properly supports nested multi line comments (unlike C or this markdown p
 | f32   | float               | _TODO_ |
 | f64   | double              | _TODO_ |
 
+# Integer literals
+For the most part, Nibble retains C's conventions for integer literals.
 
-# Arrays/pointers
+The following variables are initialized to the same value (different bases):
+```c
+var dec: int = 42;
+var oct: int = 052;
+var hex: int = 0x2a;
+var HEX: int = 0x2A;
+var bin: int = 0b101010;
+```
+
+Integer literals can be suffixed with `U` or `L` (case-insensitive) to influence the literal's type. The following table, which is similar to C99, shows the allowed types for integer constants with a given base and suffix. The type of the integer literal is the first allowed type into which the value fits.
+
+| Suffix       | Decimal base              | Other bases                                       |
+| ------------ | ------------------------- | --------------------------------------------------|
+| _None_       | `int`, `long`, `llong`    | `int`, `uint`, `long`, `ulong`, `llong`, `ullong` |
+| `U`          | `uint`, `ulong`, `ullong` | `uint`, `ulong`, `ullong`                         |
+| `L`          | `long`, `llong`           | `long`, `ulong`, `llong`, `ullong`                |
+| `U` and `L`  | `ulong`, `ullong`         | `ulong`, `ullong`                                 |
+| `LL`         | `llong`                   | `llong`, `ullong`                                 |
+| `U` and `LL` | `ullong`                  | `ullong`                                          |
+
+# Arrays/strings
 TODO
 
 # The main procedure
-TODO
-
-# Integer literals
-TODO
-
-# String literals
 TODO
 
 # Statements

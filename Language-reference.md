@@ -202,3 +202,24 @@ The path strings used to locate modules in import/export statements fall into tw
   - `/<module>`: The module is located in the root of the module path tree (i.e., in the same directory as main.nib)
 - **Absolute paths** consist solely of the module name. The intention is to import modules in a separate `nibble_modules` directory. These are not yet supported.
   - Ex: `import "std";`
+
+# Include files
+Nibble also supports simple #include statements, which are meant to be used within modules to essentially inline one file into another. Because nibble has order-independent declarations, the location of the include statement within the file doesn't matter, unlike C. Nibble is also able to detect cyclic includes.
+
+### Syntax
+
+**internal.nib**
+```c
+proc foo() => {
+   // ...
+}
+```
+**main.nib**
+```c
+#include "./internal.nib"; // Acts as if the file's contents appeared inline.
+
+proc main() => int {
+    foo();
+    return 0;
+}
+```

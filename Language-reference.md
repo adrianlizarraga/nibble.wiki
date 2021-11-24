@@ -30,7 +30,9 @@ proc #writeout(buf: ^char, size: usize) => ssize;
 ```
 Example usage:
 ```c
-#writeout("Hi", 2); // Writes the bytes 'H' and 'i' to stdout
+var num_written : ssize = 0;
+
+num_written = #writeout("Hi", 2); // Writes the bytes 'H' and 'i' to stdout
 ```
 #### Read from STDIN
 The `#readin` procedure reads a buffer's worth of bytes from the standard input.

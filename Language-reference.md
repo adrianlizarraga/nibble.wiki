@@ -113,8 +113,37 @@ Integer literals can be suffixed with `U` or `L` (case-insensitive) to influence
 | `LL`         | `llong`                   | `llong`, `ullong`                                 |
 | `U` and `LL` | `ullong`                  | `ullong`                                          |
 
+# Type conversions
+Similar to C, but requiring more explicit casts when truncating. _TODO_
+## Implicit
+_TODO_
+## Explicit
+_TODO_
+
 # Arrays/strings
-TODO
+Nibble arrays are also similar to C arrays. Nibble currently supports array initializers, but does not yet support compound literals (i.e., anonymous objects).
+
+```c
+// Uninitialized array of 3 ints
+var buf1 : [3]int;
+
+// Array of 4 ints. Initialized with an array initializer.
+// Array length is inferred from the number of elements in the
+// initializer
+var buf2 : []int = {0, 1, 2, 3}; 
+
+// Array of 6 ints: 0, 0, 0, 0, 0, 10
+var buf3 : []int = {0, [5] = 10}; 
+```
+Nibble uses null-terminated strings, as in C. String literals are automatically stored in readonly memory.
+
+```c
+// foo points to readonly string.
+var foo : ^char = "Hello";
+
+// A copy of "World" is stored in the bar array. (Like in C).
+var bar : []char = "World";
+```
 
 # The main procedure
 TODO

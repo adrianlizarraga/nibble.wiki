@@ -44,7 +44,7 @@ Example usage:
 var buf : [2]char;
 var num_read : ssize = 0;
 
-num_read = #reading(buf, 2); // Reads at most 2 bytes from stdin
+num_read = #readin(buf, 2); // Reads at most 2 bytes from stdin
 ```
 # Comments
 Nibble supports line comments:

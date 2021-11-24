@@ -21,15 +21,31 @@ Nibble does not yet have a standard library. The compiler-generated executable d
 
 In the meantime, Nibble provides two builtin procedures that enable reading/writing from/to the standard output. These procedures do not require any explicit imports and are simple wrappers around OS-specific system calls.
 
-The `#writeout` procedure writes a buffer of bytes to the standard output:
+#### Write to STDOUT
+The `#writeout` procedure writes a buffer of bytes to the standard output.
+
+Procedure signature:
 ```c
 proc #writeout(buf: ^char, size: usize) => ssize;
 ```
-The `#readin` procedure reads a buffer's worth of bytes from the standard input:
+Example usage:
+```c
+#writeout("Hi", 2); // Writes the bytes 'H' and 'i' to stdout
+```
+#### Read from STDIN
+The `#readin` procedure reads a buffer's worth of bytes from the standard input.
+
+Procedure signature:
 ```c
 proc #readin(buf: ^char, size: usize) => ssize;
 ```
+Example usage:
+```c
+var buf : [2]char;
+var num_read : ssize = 0;
 
+num_read = #reading(buf, 2); // Reads at most 2 bytes from stdin
+```
 # Comments
 Nibble supports line comments:
 ```c

@@ -207,6 +207,13 @@ proc bar(a: u8, b: usize) => usize {
     // Must return a usize
 }
 ```
+## typedefs
+Typedef declarations create an alias of a builtin or custom type.
+
+```c
+typedef uint8_t = u8;
+#static_assert(#sizeof(uint8_t) == #sizeof(u8), "`uint8_t` is an alias of `u8`");
+```
 
 # Statements
 ## if

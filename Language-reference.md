@@ -169,7 +169,7 @@ proc main(argc : int) => int {
 }
 ```
 # Declarations
-## variables
+## Variables
 A variable represents a memory location (volatile by default).
 ```c
 // Uninitialized variable declaration (initialized to 0 if global)
@@ -181,7 +181,7 @@ var count1 : s32 = 100;
 // Initialized variable with inferred type.
 var count2 := 100;
 ```
-## constants
+## Constants
 Constants are compile-time constant values that are not stored in memory. Constants are essentially typed `#define`s.
 
 ```c
@@ -191,7 +191,7 @@ const MAX_LEN : s32 = 100;
 // Constant with inferred type.
 const MAX_LEN2 := 100;
 ```
-## procedures
+## Procedures
 Procedures are currently very similar to C functions, but will change drastically as features (generics, default args, etc.) are introduced. Variadic procedures have not yet been added to Nibble.
 
 ```c
@@ -207,12 +207,29 @@ proc bar(a: u8, b: usize) => usize {
     // Must return a usize
 }
 ```
-## typedefs
+## Typedefs
 Typedef declarations create an alias of a builtin or custom type.
 
 ```c
 typedef uint8_t = u8;
 #static_assert(#sizeof(uint8_t) == #sizeof(u8), "`uint8_t` is an alias of `u8`");
+```
+## Enums
+Enum declarations in Nibble are currently similar to C enums. That is, each enum item is essentially global `const` declaration. However, unlike C, Nibble enums support explicit typing.
+
+```c
+enum TokenKind : s16 { // Each enum item is a `s16`
+    TK_NONE,
+    TK_INT,
+    TK_IDENT = 10,
+    TK_PLUS
+}
+
+#static_assert(#sizeof(#typeof(TK_INT)) == 2);
+
+proc main() => int {
+    return TK_NONE + TK_INT + TK_IDENT + TK_PLUS; // 0 + 1 + 10 + 11 = 22
+}
 ```
 
 # Statements

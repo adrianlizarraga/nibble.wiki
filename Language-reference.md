@@ -277,6 +277,26 @@ proc foo(var a: int) => int {
     return a + 0xbeef;
 }
 ```
+## static_assert
+Static assertions end compilation with a custom error message if the specified condition does not evaluate to `true`. Static assertions run during compilation, and thus require a **constant** condition that can be evaluated at compile-time.
+
+The following example uses a static assertion at the global scope to check that the `int` type is the desired size. Note that static assertions can be placed in any scope.
+```c
+#static_assert(#sizeof(int) == 4, "Expect `int` to be 4 bytes");
+
+proc main() => int {
+    // Stuff that expects an int to be 4 bytes
+}
+```
+
+Static assertions in Nibble can appear "out of order":
+```c
+// This still works even if `myint` is declared after the static assertion.
+#assert(#sizeof(myint) == 4); 
+
+typedef myint = s32; // Create a new type, called `myint`, that is an alias of `s32`.
+```
+
 # Expressions
 _TODO_
 

@@ -1,5 +1,5 @@
 # Introduction
-The Nibble programming language is far from complete, so this document will change significantly as the language develops.
+**The Nibble programming language is far from complete. This document is only an initial/incomplete draft that will change significantly as the language develops.**
 
 Nibble is meant to be an opinionated reinterpretation of the C programming language. Nibble aims to remain familiar to C programmers while offering features that hopefully make programming a _simpler_ experience.
 

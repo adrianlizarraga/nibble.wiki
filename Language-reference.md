@@ -285,10 +285,34 @@ do {
 _TODO_
 
 ## continue
-_TODO_
+Continue statements are currently identical to C continue statements. In the future, continue statements will be able to target labeled loops.
+
+```c
+while (i < len) {
+    if (i % 2) {
+        continue; // Skip odd `i` vals
+    }
+
+    // Stuff.
+
+    i = i + 1;
+}
+```
 
 ## break
-_TODO_
+Break statements are currently identical to C break statements. In the future, break statements will be able to break out of labeled loops.
+
+```c
+while (i < len) {
+    // Stuff.
+
+    if (abort) {
+        break;
+    }
+
+    // More stuff.
+}
+```
 
 ## goto
 _TODO_

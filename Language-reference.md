@@ -258,6 +258,35 @@ proc main() => int {
     return v.x + p_v.y + (*p_v).z;
 }
 ```
+## Unions
+Union declarations in Nibble are currently similar to C unions. The same default alignment rules apply.
+
+Note that Nibble uses the same "field access" operator (`.`) for **both** pointers to unions and regular union variables. Union initializers are not _yet_ in the language.
+
+```c
+union Value {
+    _u8: u8;
+    _s8: s8;
+    _u16: u16;
+    _s16: s16;
+    _u32: u32;
+    _s32: s32;
+    _u64: u64;
+    _s64: s64;
+}
+
+var g_val : Value;
+
+proc main() => int {
+    var val : Value;
+    var p_val : ^Value = ^val;
+    p_val._s32 = 20; // '->' is not used!
+
+    g_val._u64 = 10;
+
+    return g_val._u8 + g_val._u16 + p_val._s32; // 40
+}
+```
 
 # Statements
 ## if

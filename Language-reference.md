@@ -231,6 +231,33 @@ proc main() => int {
     return TK_NONE + TK_INT + TK_IDENT + TK_PLUS; // 0 + 1 + 10 + 11 = 22
 }
 ```
+## Structs
+Struct declarations in Nibble are currently similar to C structs. The same default alignment and padding rules apply.
+
+Note that Nibble uses the same "field access" operator (`.`) for **both** pointers to structs and regular struct variables. Struct initializers are not _yet_ in the language.
+
+```c
+struct Vec3 {
+    x : int;
+    y : int;
+    z : int;
+}
+
+proc main() => int {
+    #writeout("Structs\n", 8);
+
+    var v : Vec3;
+    v.x = 10;
+
+    var p_v : ^Vec3 = ^v;
+    p_v.y = 20; // '->' is not used!
+
+    (*p_v).z = 30; // Shows that 'p_v' is still a pointer
+
+    // 10 + 20 + 30 = 60
+    return v.x + p_v.y + (*p_v).z;
+}
+```
 
 # Statements
 ## if

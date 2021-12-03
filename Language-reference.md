@@ -4,17 +4,29 @@
 Nibble is meant to be an opinionated reinterpretation of the C programming language. Nibble aims to remain familiar to C programmers while offering features that hopefully make programming a _simpler_ experience.
 
 ### What is the same?
-For better or worse, Nibble retains C's type system (integer promotion, usual arithmetic conversions, c-strings, arrays, etc.). The calling conventions, type sizes, and type alignments also remain largely unchanged.
+Nibble retains C's type system (integer promotion, usual arithmetic conversions, c-strings, arrays, etc.). The calling conventions, type sizes, and type alignments also remain largely unchanged.
 
 ### What changed?
-For now, type qualifiers, such as `const`, are removed for the sake of simplicity. This is an experiment (like in Golang), and is subject to change. The syntax has also changed. Although this is entirely subjective, the new syntax seems to be more consistent and easier to parse. However, syntax is not final and will change.
+For now, type qualifiers, such as `const`, are not in the language. This is an experiment and is subject to change. 
+
+The syntax has also changed.
+- Nibble doesn't require typedefs for structs.
+- Variable type specifications are easier to understand (no need to use a site like [cdecl](https://cdecl.org/) to decipher types).
+- I like it better, but syntax is volatile and **will** probably undergo many changes as the language develops.
 
 ### What has been added?
-Nibble allows global declarations (variables, procedures, types, etc.) to be appear in any order. The compiler can properly reorder declarations during type-checking, and detects invalid dependency cycles. Nibble also adds an actual import/export module system that is roughly similar to ES6. Both of these features make compiling programs easier because the compiler can automatically discover project files and reorder declarations as necessary.
+- Type inference. Ex: `var my_int := 10`
+- A module import/export system inspired by javascript. Ex: `import { len, copy } from "./cstring.nib";`
+- Global declarations (variables, procedures, types, etc.) can appear in any order.
 
-Additionally, the import/export system allows programmers to introduce namespaces and rename imported symbols, which just feels necessary.
+The previous two additions make compiling programs simpler because the compiler can automatically discover project files and reorder declarations as necessary. The compiler only requires the user to provide the file containing the program's `main` procedure.
 
-Other features include type-inference, default procedure arguments (_TODO_), generics (_TODO_), etc.
+Additionally, the import/export system allows programmers to:
+- Use namespaces
+- Rename imported or exported symbols
+- Specify symbols that should remain private to a module (i.e., not exported)
+
+Other features include default procedure arguments (_TODO_), generics (_TODO_), etc.
 
 # Standard library
 Nibble does not yet have a standard library. The compiler-generated executable doesn't link with the C library, so even the standard libc is not yet available. In the future, Nibble will provide its own standard library, and probably also provide bindings for the (statically-linked) [musl libc](https://www.musl-libc.org/).

@@ -237,7 +237,7 @@ enum Color : s8 { // Each enum item is a `s8`
     GREEN
 }
 
-#static_assert(#sizeof(#typeof(Color::Black)) == 1);
+#static_assert(#sizeof(Color) == 1);
 
 proc main() => int {
     var car_color: Color = Color::Red;

@@ -227,20 +227,22 @@ typedef uint8_t = u8;
 #static_assert(#sizeof(uint8_t) == #sizeof(u8), "`uint8_t` is an alias of `u8`");
 ```
 ## Enums
-Enum declarations in Nibble are currently similar to C enums. That is, each enum item is essentially global `const` declaration. However, unlike C, Nibble enums support explicit typing.
+Nibble enums support explicit typing. If a type is not specified, the enum defaults to `int`. Enums constants are namespaced with the enum name.
 
 ```c
-enum TokenKind : s16 { // Each enum item is a `s16`
-    TK_NONE,
-    TK_INT,
-    TK_IDENT = 10,
-    TK_PLUS
+enum Color : s8 { // Each enum item is a `s8`
+    BLACK = 0,    // Can assign a value, like in C
+    RED,
+    BLUE,
+    GREEN
 }
 
-#static_assert(#sizeof(#typeof(TK_INT)) == 2);
+#static_assert(#sizeof(#typeof(Color::Black)) == 1);
 
 proc main() => int {
-    return TK_NONE + TK_INT + TK_IDENT + TK_PLUS; // 0 + 1 + 10 + 11 = 22
+    var car_color: Color = Color::Red;
+
+    return car_color; // 1
 }
 ```
 ## Structs

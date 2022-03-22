@@ -5,6 +5,9 @@ I really like programming in C. Nibble is meant to be my own reinterpretation of
 
 ### Elevator pitch
 - **Order-independent declarations**: Procedures and types can be declared in any order.
+```c
+proc add_vec3(a : Vec3, 
+```
 - **Module import system (similar to ES6)**: Code is packaged into units called `modules`. A module can determine which symbols are exported. Both the importer and exporter can freely rename symbols for convenience.
 - **Type inference**: The type of a variable can be inferred from the assigned value. Note, however, that this is still a statically-typed programming language with all the associated guarantees.
 - **Multiple return values**: A procedure can return multiple values by using tuples (i.e., anonymous struct types).

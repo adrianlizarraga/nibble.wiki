@@ -3,30 +3,16 @@
 
 I really like programming in C. Nibble is meant to be my own reinterpretation of the C programming language, with some quality-of-life improvements thrown in.
 
-### What is the same?
-Nibble retains C's type system (integer promotion, usual arithmetic conversions, c-strings, arrays, etc.). The calling conventions, type sizes, and type alignments also remain largely unchanged.
+### Elevator pitch
+- **Order-independent declarations**: Procedures and types can be declared in any order.
+- **Module import system (similar to ES6)**: Code is packaged into units called `modules`. A module can determine which symbols are exported. Both the importer and exporter can freely rename symbols for convenience.
+- **Type inference**: The type of a variable can be inferred from the assigned value. Note, however, that this is still a statically-typed programming language with all the associated guarantees.
+- **Multiple return values**: A procedure can return multiple values by using tuples (i.e., anonymous struct types).
+- **Type-safe variadic procedures**: Variadic procedures know the number of variadic arguments and their types.
+- **Arrays and slices**: Arrays do not automatically decay to pointers in an expression context. Instead, arrays are treated just like structs, i.e., the programmer can pass and assign arrays by value. Arrays can be implicitly converted to _array slices_, which contain a pointer to the data and the number of elements. See [C's Biggest Mistake](https://digitalmars.com/articles/C-biggest-mistake.html).
+- **Variables are initialized to zero by default**: All variable declarations are automatically initialized to zero. This helps prevent usage of uninitialized memory, which is an incredibly common and harmful bug. Note that a programmer must now explicitly indicate that a variable is uninitialized via the `---` value.
 
-### What changed?
-For now, type qualifiers, such as `const`, are not in the language. This is an experiment and is subject to change. 
-
-The syntax has also changed.
-- Nibble doesn't require typedefs for structs.
-- Variable type specifications are easier to understand (no need to use a site like [cdecl](https://cdecl.org/) to decipher types).
-- I like it better, but syntax is volatile and **will** probably undergo many changes as the language develops.
-
-### What has been added?
-- Type inference. Ex: `var my_int := 10`
-- A module import/export system inspired by javascript. Ex: `import { len, copy } from "./cstring.nib";`
-- Global declarations (variables, procedures, types, etc.) can appear in any order.
-
-The previous two additions make compiling programs simpler because the compiler can automatically discover project files and reorder declarations as necessary. The compiler only requires the user to provide the file containing the program's `main` procedure.
-
-Additionally, the import/export system allows programmers to:
-- Use namespaces
-- Rename imported or exported symbols
-- Specify symbols that should remain private to a module (i.e., not exported)
-
-Other features include default procedure arguments (_TODO_), generics (_TODO_), etc.
+Nibble retains parts of C's type system (integer promotion and usual arithmetic conversions). The calling convention (arrays being an exception), type sizes, and type alignments also remain largely unchanged.
 
 # Standard library
 Nibble does not yet have a standard library. The compiler-generated executable doesn't link with the C library, so even the standard libc is not yet available. In the future, Nibble will provide its own standard library, and probably also provide bindings for the (statically-linked) [musl libc](https://www.musl-libc.org/).

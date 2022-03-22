@@ -418,6 +418,34 @@ typedef myint = s32; // Create a new type, called `myint`, that is an alias of `
 # Expressions
 _TODO_
 
+# Built-ins
+## ret_type
+The compile-time expression `#ret_type` can be used to obtain the return type for current procedure or any other procedure in the program.
+
+```c
+proc vec3(x: int, y: int, z: int) => {x: int; y: int; z: int} {
+    var v : #ret_type = {x, y, z}; // #ret_type may be more convenient than writing the full type.
+
+    return v;
+}
+
+// Will not compile: #ret_type (without arg) must be used inside a procedure.
+//var inv : #ret_type = 10;
+
+proc main() => int {
+    // Can pass an expression to #ret_type() to get the return type for any procedure.
+    var v : #ret_type(vec3) = vec3(1, 2, 3);
+
+    #static_assert(#typeid(#typeof(v)) == #typeid({int; int; int;}));
+
+    // Will not compile: variable `not_a_proc` is not a procedure.
+    //var not_a_proc : int = 2;
+    //var v2 : #ret_type(not_a_proc) = 10;
+
+    // 1 + 2 + 3 = 6
+    return v.x + v.y + v.z;
+}
+```
 # Module import/export system
 A module is a unit of code that can export symbols and import symbols from other modules.
 

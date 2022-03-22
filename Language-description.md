@@ -1,7 +1,7 @@
 # Introduction
 **The Nibble programming language is far from complete. This document is only an initial/incomplete draft that will change significantly as the language develops.**
 
-Nibble is meant to be an opinionated reinterpretation of the C programming language. Nibble aims to remain familiar to C programmers while offering features that hopefully make programming a _simpler_ experience.
+I really like programming in C. Nibble is meant to be my own reinterpretation of the C programming language, with some quality-of-life improvements thrown in.
 
 ### What is the same?
 Nibble retains C's type system (integer promotion, usual arithmetic conversions, c-strings, arrays, etc.). The calling conventions, type sizes, and type alignments also remain largely unchanged.

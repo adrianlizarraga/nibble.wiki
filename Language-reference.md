@@ -416,7 +416,23 @@ typedef myint = s32; // Create a new type, called `myint`, that is an alias of `
 ```
 
 # Expressions
-_TODO_
+## Binary operators
+### Divmod operator
+Some architectures, such as x86_64, compute both the quotient and remainder with a single instruction. The divmod `/%` operator returns both the quotient and remainder of a division operation. The result is an array of two elements of the common type (see usual arithmetic conversions).
+
+
+```c
+proc main() => int {
+    var a : int = 17;
+    var b : int = 10;
+
+    var c := a /% b; // Returns an array of 2 elements.
+    #static_assert(#length(c) == 2);
+
+    // 1 + 7 + 2 = 10
+    return c[0] + c[1] + (62 /% 20)[1];
+}
+```
 
 # Built-ins
 ## ret_type

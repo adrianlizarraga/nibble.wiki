@@ -6,7 +6,17 @@ I really like programming in C. Nibble is meant to be my own reinterpretation of
 ### Elevator pitch
 - **Order-independent declarations**: Procedures and types can be declared in any order.
 ```c
-proc add_vec3(a : Vec3, 
+proc add_vec3(a : Vec3, b : Vec3) => Vec3 {
+    r : Vec3 = {x = a.x + b.x, y = a.y + b.y, z = a.z + b.z};
+    
+    return r;
+}
+
+struct Vec3 {
+    x : int;
+    y : int;
+    z : int;
+}
 ```
 - **Module import system (similar to ES6)**: Code is packaged into units called `modules`. A module can determine which symbols are exported. Both the importer and exporter can freely rename symbols for convenience.
 - **Type inference**: The type of a variable can be inferred from the assigned value. Note, however, that this is still a statically-typed programming language with all the associated guarantees.
